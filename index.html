@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase de español en vivo</title>
+<meta name="description" content="Clase de español en directo: ejercicios y respuestas en tiempo real.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a friendly classroom tool
+   IDEA a Spanish school exercise notebook (cuaderno) with an azulejo-blue cover band
+   PICTURE the live exercise card itself, large; for the teacher, the answer grid beside it
+   COLOUR white paper, azulejo blue band, sunflower yellow accent, red/green for marks
+   TYPE Baloo 2 display + Nunito text
+   LAYOUT blue band with class tabs; activity chips; card (student) or card + grid (teacher); stacks on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1528);--paper:light-dark(#f6f8fd,#141f38);--ink:light-dark(#14203a,#e8edf8);--mute:light-dark(#56627a,#a3afc6);--line:light-dark(#d9e0ee,#2a3858);--blue:#1f4fb8;--blue2:light-dark(#e6edfb,#1a2a52);--yel:#ffc928;--ok:light-dark(#178a4a,#4fd08a);--okbg:light-dark(#e3f6eb,#123824);--bad:light-dark(#c8321f,#ff7a68);--badbg:light-dark(#fde8e5,#3c1712);--mid:light-dark(#a86a00,#ffc24d);--midbg:light-dark(#fff3d6,#3a2c0c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;letter-spacing:-.01em;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.top{background:var(--blue);color:#fff;padding:18px max(4vw,16px) 0;position:relative;overflow:hidden}
+.top svg.tiles{position:absolute;right:0;top:0;height:100%;width:min(46%,520px);opacity:.22;pointer-events:none}
+.row1{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;position:relative}
+.row1 h1{font-size:clamp(28px,4vw,40px);flex:1 1 auto}
+.role{display:flex;background:rgba(255,255,255,.16);border-radius:999px;padding:4px}
+.role button{border:0;background:none;color:#fff;padding:8px 16px;border-radius:999px;min-height:40px;font-weight:800}
+.role button[aria-pressed=true]{background:#fff;color:var(--blue)}
+.status{font-size:14px;display:flex;align-items:center;gap:8px;width:100%}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--yel);flex:none}
+.dot.on{background:#5ee28f}
+.tabs{display:flex;gap:6px;margin-top:14px;overflow-x:auto;position:relative}
+.tabs button{border:0;background:rgba(255,255,255,.14);color:#fff;padding:10px 18px 12px;border-radius:12px 12px 0 0;font-weight:800;white-space:nowrap;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.tabs .live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--yel);margin-left:6px;vertical-align:middle}
+main{max-width:1240px;margin:0 auto;padding:18px max(4vw,16px) 60px}
+.obj{color:var(--mute);margin:0 0 12px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px}
+.chips button{flex:none;border:2px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:44px;font-weight:600}
+.chips button[aria-current=true]{border-color:var(--blue);background:var(--blue2);font-weight:800}
+.chips .lv{color:var(--blue);font-weight:800}
+.grid{display:grid;gap:20px}
+.grid.t{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+@media(max-width:900px){.grid.t{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px);background-image:repeating-linear-gradient(var(--paper) 0 31px,color-mix(in srgb,var(--line) 55%,transparent) 31px 32px)}
+.card h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px}
+.inst{font-weight:800;margin:0 0 14px}
+.banner{border-radius:12px;padding:10px 14px;margin-bottom:14px;font-weight:600;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.banner.live{background:var(--yel);color:#2b2100}
+.banner.info{background:var(--blue2)}
+.banner button{border:0;border-radius:999px;padding:6px 14px;background:var(--ink);color:var(--bg);font-weight:800;min-height:36px}
+.dlg p{margin:.2em 0}.dlg b{color:var(--blue)}
+:root[data-theme=dark] .dlg b{color:#8fb0ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .dlg b{color:#8fb0ff}}
+ol.items{list-style:none;padding:0;margin:0;display:grid;gap:12px;counter-reset:n}
+ol.items>li{counter-increment:n;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px 12px 50px;position:relative}
+ol.items>li::before{content:counter(n);position:absolute;left:12px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+li.ok{border-color:var(--ok);background:var(--okbg)}li.bad{border-color:var(--bad);background:var(--badbg)}li.mid{border-color:var(--mid);background:var(--midbg)}
+.q{margin:0 0 6px}
+input.ans,select.ans,textarea.ans{border:2px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);font-size:16px;min-height:44px}
+input.ans{width:min(100%,14em)}
+textarea.ans{width:100%;resize:vertical;min-height:48px}
+.tf{display:flex;gap:8px}
+.tf button{border:2px solid var(--line);background:var(--bg);border-radius:10px;min-width:96px;min-height:44px;font-weight:800}
+.tf button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.sol{margin-top:6px;font-size:15px;color:var(--mute)}.sol b{color:var(--ink)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:6px 16px;margin:0 0 14px;padding:12px 14px;border-radius:12px;background:var(--blue2)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.btn{border:0;border-radius:12px;padding:10px 18px;min-height:44px;font-weight:800;background:var(--blue);color:#fff}
+.btn.y{background:var(--yel);color:#2b2100}
+.btn.g{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.saved{font-size:14px;color:var(--mute)}
+.name{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.name label{font-weight:800}
+.panel h3{font-size:24px;margin-bottom:4px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--blue2);font-weight:800;white-space:nowrap}
+td.c{min-width:5.5em}
+td.ok{background:var(--okbg);color:var(--ok);font-weight:700}td.bad{background:var(--badbg);color:var(--bad);font-weight:700}td.mid{background:var(--midbg);color:var(--mid);font-weight:700}
+td.nm{font-weight:800;white-space:nowrap}
+tr.tot td{font-weight:800;background:var(--paper)}
+.empty{padding:22px;color:var(--mute);text-align:center}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin:10px 0 0}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.ed{display:grid;gap:6px;margin-top:10px}
+.ed label,.lbl{font-weight:800;margin:10px 0 0}
+.ed input,.ed textarea,.ed select,.eitems input,.eitems textarea,.eitems select,.ctl select{border:2px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);font-size:16px;min-height:44px;width:100%}
+.eitems{display:grid;gap:10px;padding-left:22px;margin:6px 0 10px}
+.eitems li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr) auto;gap:8px;align-items:start}
+.eitems li:has(select){grid-template-columns:minmax(0,3fr) minmax(0,1fr) minmax(0,2fr) auto}
+@media(max-width:600px){.eitems li,.eitems li:has(select){grid-template-columns:minmax(0,1fr)}}
+.ctl select{width:auto}
+.ayuda{white-space:pre-wrap;margin-top:8px}
+.help{margin-top:14px}
+.login{max-width:460px;margin:30px auto;display:grid;gap:10px}
+.login input{border:2px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);font-size:16px;min-height:44px}
+.login .or{text-align:center;color:var(--mute)}
+#who{margin-left:auto;display:flex;gap:10px;align-items:center}
+#who button{border:0;border-radius:999px;padding:4px 12px;background:rgba(255,255,255,.18);color:#fff;font-weight:700;min-height:32px}.help summary{cursor:pointer;font-weight:800;color:var(--blue)}
+.help table{margin-top:8px;font-size:14px}
+@media(max-width:600px){ol.items>li{padding-left:44px}ol.items>li::before{left:9px}.tf button{min-width:80px}}
+@media(prefers-reduced-motion:no-preference){li.flash{animation:fl .6s ease}@keyframes fl{from{box-shadow:0 0 0 4px var(--yel)}to{box-shadow:0 0 0 0 transparent}}}
+</style>
+</head>
+<body>
+<header class="top">
+  <svg class="tiles" viewBox="0 0 240 120" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><defs><g id="az"><rect width="40" height="40" fill="none" stroke="#fff" stroke-width="2"/><circle cx="20" cy="20" r="9" fill="none" stroke="#fff" stroke-width="3"/><path d="M20 0Q26 14 40 20Q26 26 20 40Q14 26 0 20Q14 14 20 0Z" fill="#fff" opacity=".55"/></g></defs><g id="tilegrid"></g></svg>
+  <div class="row1">
+    <h1>Clase de español en vivo</h1>
+    <div class="role" role="group" aria-label="Vista" id="rolebox" hidden>
+      <button id="r-est" aria-pressed="true">Estudiante</button>
+      <button id="r-prof" aria-pressed="false">Profesora</button>
+    </div>
+    <div class="status"><span class="dot" id="dot"></span><span id="stat">Conectando…</span><span id="who"></span></div>
+  </div>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Clases"></nav>
+</header>
+<main id="main"></main>
+
+<script type="module">
+// ⚙️ Configuración de Firebase: pega aquí el objeto firebaseConfig de tu proyecto.
+const FIREBASE_CONFIG = null;
+{
+const BASE=[
+{n:1,t:"Presentarse con detalle",o:"Al final de la clase, sé decir mi nombre, mi edad, mi nacionalidad, dónde vivo, mi profesión y qué idiomas hablo, y sé hacer estas preguntas.",a:[
+ {id:"c1t",k:"read",t:"Texto: «En un intercambio de idiomas»",i:"Primera lectura: solo escucha. Segunda lectura: lee el texto.",d:[["Lucía","¡Hola! ¿Cómo te llamas?"],["Karim","Hola, me llamo Karim. ¿Y tú?"],["Lucía","Yo soy Lucía. Encantada. ¿De dónde eres, Karim?"],["Karim","Soy marroquí, de Casablanca, pero vivo en Lyon desde hace cinco años. ¿Y tú?"],["Lucía","Soy española, de Sevilla. Ahora vivo en Madrid. ¿Cuántos años tienes?"],["Karim","Tengo treinta y dos años. ¿Y tú?"],["Lucía","Yo tengo veintiocho. ¿A qué te dedicas?"],["Karim","Soy enfermero. Trabajo en un hospital. ¿Y tú?"],["Lucía","Soy profesora de inglés en un instituto. ¿Qué idiomas hablas?"],["Karim","Hablo árabe, francés y un poco de español. ¿Y tú?"],["Lucía","Hablo español, inglés y un poco de francés. ¿Por qué estudias español?"],["Karim","Porque me encanta viajar y quiero ir a México el próximo verano."],["Lucía","¡Qué bien! Bueno, ¡hasta el jueves!"],["Karim","¡Hasta el jueves, Lucía!"]]},
+ {id:"c1q",k:"open",t:"Comprensión",i:"Responde a las preguntas con una frase completa.",x:[["¿De dónde es Karim?","Es marroquí, de Casablanca."],["¿Dónde vive Karim?","Vive en Lyon."],["¿Cuántos años tiene Lucía?","Tiene veintiocho años."],["¿Cuál es la profesión de Karim?","Es enfermero."],["¿Qué idiomas habla Lucía?","Habla español, inglés y un poco de francés."],["¿Por qué estudia español Karim?","Porque le encanta viajar y quiere ir a México."]]},
+ {id:"c1e1",k:"fill",t:"Ejercicio 1",i:"Completa con el verbo en presente.",h:"<table><tr><th></th><th>ser</th><th>tener</th><th>llamarse</th><th>vivir</th></tr><tr><td>yo</td><td>soy</td><td>tengo</td><td>me llamo</td><td>vivo</td></tr><tr><td>tú</td><td>eres</td><td>tienes</td><td>te llamas</td><td>vives</td></tr><tr><td>él / ella / usted</td><td>es</td><td>tiene</td><td>se llama</td><td>vive</td></tr><tr><td>nosotros/as</td><td>somos</td><td>tenemos</td><td>nos llamamos</td><td>vivimos</td></tr><tr><td>vosotros/as</td><td>sois</td><td>tenéis</td><td>os llamáis</td><td>vivís</td></tr><tr><td>ellos / ellas / ustedes</td><td>son</td><td>tienen</td><td>se llaman</td><td>viven</td></tr></table>",x:[["Yo ___ (ser) francesa.","soy"],["¿Cuántos años ___ (tener) tú?","tienes"],["Mi profesora ___ (llamarse) Carmen.","se llama"],["Nosotros ___ (vivir) en Lyon.","vivimos"],["¿De dónde ___ (ser) ustedes?","son"],["Ella ___ (tener) cuarenta años.","tiene"],["Vosotros ___ (vivir) en Madrid.","vivís"],["Yo ___ (llamarse) Ana.","me llamo"]]},
+ {id:"c1e2",k:"fill",t:"Ejercicio 2",i:"Escribe la forma femenina.",x:[["Él es francés. → Ella es ___","francesa"],["Él es profesor. → Ella es ___","profesora"],["Él es alemán. → Ella es ___","alemana"],["Él es marroquí. → Ella es ___","marroquí"],["Él es estudiante. → Ella es ___","estudiante"],["Él es enfermero. → Ella es ___","enfermera"]]},
+ {id:"c1e3",k:"match",t:"Ejercicio 3",i:"Relaciona cada pregunta con su respuesta.",op:["a. Tengo treinta años.","b. Soy ingeniera.","c. Me llamo Julia.","d. Soy belga, de Bruselas.","e. Vivo en París.","f. Hablo francés e inglés."],x:[["¿Cómo te llamas?","c"],["¿De dónde eres?","d"],["¿Dónde vives?","e"],["¿Cuántos años tienes?","a"],["¿A qué te dedicas?","b"],["¿Qué idiomas hablas?","f"]]}
+]},
+{n:2,t:"Hacer preguntas y presentar a otra persona",o:"Al final de la clase, sé hacer unas diez preguntas personales y presentar a un compañero en tercera persona.",a:[
+ {id:"c2t",k:"read",t:"Texto: «Os presento a Sofía»",i:"Una estudiante presenta a su compañera de clase al grupo.",p:["Hola a todos. Os presento a mi compañera Sofía. Sofía es italiana, de Turín, pero vive en Toulouse con su pareja y sus dos gatos. Tiene cuarenta y cinco años y es arquitecta. Trabaja en una empresa pequeña, de lunes a viernes.","Habla italiano, francés e inglés, y ahora aprende español. Estudia español porque la familia de su pareja vive en Bogotá y quiere hablar con ellos. En su tiempo libre, Sofía lee novelas y corre en el parque. ¡Bienvenida, Sofía!"]},
+ {id:"c2q",k:"tf",t:"¿Verdadero o falso?",i:"Elige verdadero o falso. Si es falso, corrige la frase.",x:[["Sofía es española.","F","Falso, es italiana."],["Vive en Toulouse.","V","Verdadero."],["Tiene cuarenta y cinco años.","V","Verdadero."],["Es profesora.","F","Falso, es arquitecta."],["Trabaja los fines de semana.","F","Falso, trabaja de lunes a viernes."],["Aprende español por su trabajo.","F","Falso, aprende español para hablar con la familia de su pareja."]]},
+ {id:"c2q7",k:"open",t:"Pregunta abierta",i:"Responde con una frase completa.",x:[["¿Qué hace Sofía en su tiempo libre?","Lee novelas y corre en el parque."]]},
+ {id:"c2e1",k:"fill",t:"Ejercicio 1",i:"Completa con la palabra para preguntar correcta.",h:"<p>¿Qué? · ¿Quién? · ¿Dónde? · ¿Cuándo? · ¿Cómo? · ¿Cuánto/a/os/as? · ¿Cuál? · ¿Por qué?</p>",x:[["¿___ te llamas?","cómo"],["¿___ vives?","dónde"],["¿___ años tienes?","cuántos"],["¿___ estudias español?","por qué"],["¿___ es tu número de teléfono?","cuál"],["¿___ es tu profesora?","quién"],["¿___ haces los fines de semana?","qué"],["¿___ hermanas tienes?","cuántas"]]},
+ {id:"c2e2",k:"fill",t:"Ejercicio 2",i:"Completa con el verbo en presente.",h:"<table><tr><th></th><th>hablar</th><th>comer</th><th>vivir</th></tr><tr><td>yo</td><td>hablo</td><td>como</td><td>vivo</td></tr><tr><td>tú</td><td>hablas</td><td>comes</td><td>vives</td></tr><tr><td>él / ella / usted</td><td>habla</td><td>come</td><td>vive</td></tr><tr><td>nosotros/as</td><td>hablamos</td><td>comemos</td><td>vivimos</td></tr><tr><td>vosotros/as</td><td>habláis</td><td>coméis</td><td>vivís</td></tr><tr><td>ellos / ellas / ustedes</td><td>hablan</td><td>comen</td><td>viven</td></tr></table>",x:[["Nosotros ___ (trabajar) en casa.","trabajamos"],["Mi hermano ___ (comer) en un restaurante.","come"],["¿Tú ___ (leer) mucho?","lees"],["Ellos ___ (aprender) español.","aprenden"],["Yo ___ (escribir) un correo.","escribo"],["Vosotros ___ (hablar) muy bien.","habláis"]]},
+ {id:"c2e3",k:"open",t:"Ejercicio 3",i:"Tomás se presenta. Escribe su presentación en tercera persona.",x:[["«Me llamo Tomás. Soy belga. Vivo en Lille. Trabajo en un banco. Hablo francés y neerlandés. Estudio español porque me gusta la música latina.»","Se llama Tomás. Es belga. Vive en Lille. Trabaja en un banco. Habla francés y neerlandés. Estudia español porque le gusta la música latina."]]}
+]},
+{n:3,t:"La familia",o:"Al final de la clase, sé presentar a mi familia, decir la edad y la profesión de cada persona, y usar los posesivos.",a:[
+ {id:"c3t",k:"read",t:"Texto: «La familia de Marta»",i:"Marta enseña una foto de su familia y presenta a cada persona.",p:["¡Hola! Me llamo Marta y tengo treinta y cinco años. Vivo en Valencia con mi marido, Javier, y nuestros dos hijos: Pablo, que tiene ocho años, y Elena, que tiene cinco. Javier es profesor de matemáticas.","Mis padres se llaman Antonio y Rosa. Viven en un pueblo cerca de Valencia. Mi padre está jubilado y mi madre trabaja en una farmacia. Tengo un hermano, Luis, y una hermana, Carmen. Luis vive en Barcelona con su novia, Ana. Carmen está casada y tiene una hija, Lucía. Lucía es mi sobrina y la prima de mis hijos.","Los domingos comemos todos juntos en casa de mis padres. ¡Somos una familia grande y ruidosa!"]},
+ {id:"c3q",k:"open",t:"Comprensión",i:"Responde a las preguntas.",x:[["¿Cuántos hijos tiene Marta?","Tiene dos hijos, Pablo y Elena."],["¿Quién es Javier?","Es el marido de Marta."],["¿Cómo se llaman los padres de Marta?","Antonio y Rosa."],["¿Dónde vive Luis?","Vive en Barcelona con su novia."],["¿Quién es Lucía para Pablo?","Es su prima."],["¿Quién es Rosa para Elena?","Es su abuela."],["¿Qué hace la familia los domingos?","Comen todos juntos en casa de los padres de Marta."]]},
+ {id:"c3e1",k:"fill",t:"Ejercicio 1",i:"Completa con el posesivo correcto.",h:"<table><tr><th></th><th>singular</th><th>plural</th></tr><tr><td>yo</td><td>mi</td><td>mis</td></tr><tr><td>tú</td><td>tu</td><td>tus</td></tr><tr><td>él / ella / usted</td><td>su</td><td>sus</td></tr><tr><td>nosotros/as</td><td>nuestro/a</td><td>nuestros/as</td></tr><tr><td>vosotros/as</td><td>vuestro/a</td><td>vuestros/as</td></tr><tr><td>ellos / ellas / ustedes</td><td>su</td><td>sus</td></tr></table>",x:[["(yo) ___ hermanos viven en Lyon.","mis"],["(tú) ¿Cómo se llama ___ madre?","tu"],["(ella) ___ hijo tiene diez años.","su"],["(nosotros) ___ abuela es muy simpática.","nuestra"],["(ellos) ___ padres son mexicanos.","sus"],["(vosotros) ¿Dónde vive ___ familia?","vuestra"],["(yo) ___ tía es médica.","mi"],["(usted) ¿Cómo se llaman ___ hijos?","sus"]]},
+ {id:"c3e2",k:"fill",t:"Ejercicio 2",i:"¿Quién es? Completa las frases.",x:[["El padre de mi padre es mi ___","abuelo"],["La hija de mi hermana es mi ___","sobrina"],["El hermano de mi madre es mi ___","tío"],["Los hijos de mis tíos son mis ___","primos"],["La madre de mi marido es mi ___","suegra"],["El hijo de mi hijo es mi ___","nieto"]]}
+]},
+{n:4,t:"Describir a una persona",o:"Al final de la clase, sé describir el físico y el carácter de una persona y presentar a mi familia con fotos durante 2 minutos.",a:[
+ {id:"c4t",k:"read",t:"Texto: «Un correo de Hugo»",i:"Hugo escribe a Ana. Ana va a buscar a su familia al aeropuerto, pero no los conoce.",p:["Querida Ana:","El sábado llegamos a Madrid a las cinco. Te describo a mi familia para el aeropuerto.","Mi madre es alta y delgada, tiene el pelo largo y rubio y lleva gafas. Es muy simpática, pero un poco nerviosa con los viajes. Mi padre es bajo y un poco gordito, tiene el pelo corto y canoso y lleva barba. Es tranquilo y muy divertido.","Mi hermana Inés tiene dieciséis años. Es morena, tiene el pelo rizado y los ojos verdes. Es tímida, pero muy cariñosa. Y yo… soy alto, tengo el pelo castaño y los ojos marrones.","¡Hasta el sábado! Un abrazo, Hugo"]},
+ {id:"c4q",k:"open",t:"Comprensión",i:"Responde a las preguntas.",x:[["¿Quién lleva gafas?","La madre de Hugo."],["¿Cómo es el padre de Hugo físicamente?","Es bajo y un poco gordito, tiene el pelo corto y canoso y lleva barba."],["¿Cómo es su carácter?","Es tranquilo y muy divertido."],["¿De qué color son los ojos de Inés?","Son verdes."],["¿Cuántos años tiene Inés?","Tiene dieciséis años."],["¿Cómo es Hugo?","Es alto, tiene el pelo castaño y los ojos marrones."]]},
+ {id:"c4e1",k:"fill",t:"Ejercicio 1",i:"Completa con ser, tener o llevar.",h:"<p><b>ser</b> + adjetivo (alto, rubio, simpático) · <b>tener</b> + el pelo / los ojos · <b>llevar</b> + gafas, barba…</p>",x:[["Mi hermano ___ el pelo largo.","tiene"],["Mi abuela ___ gafas.","lleva"],["Mis primos ___ muy altos.","son"],["Yo ___ los ojos azules.","tengo"],["Tu padre ___ barba.","lleva"],["Nosotras ___ morenas.","somos"]]},
+ {id:"c4e2",k:"fill",t:"Ejercicio 2",i:"Escribe el adjetivo en la forma correcta.",h:"<p>-o → -a (alto → alta) · -e no cambia (amable) · -or → -ora (trabajador → trabajadora) · plural: -s después de vocal, -es después de consonante.</p>",x:[["Mi madre es ___ (simpático).","simpática"],["Mis hermanas son ___ (alto).","altas"],["Mi tía es ___ (trabajador).","trabajadora"],["Mis abuelos son ___ (amable).","amables"],["Mi amiga es ___ (tímido).","tímida"],["Mis hijos son ___ (divertido).","divertidos"]]}
+]}];
+
+const clone=o=>JSON.parse(JSON.stringify(o));
+const HELP={};BASE.forEach(c=>c.a.forEach(a=>{if(a.h)HELP[a.id]=a.h;delete a.h;if(a.d){a.p=a.d.map(l=>l[0]+": "+l[1]);delete a.d}}));
+const KINDS={read:"Texto para leer",open:"Preguntas abiertas",fill:"Completar (huecos)",tf:"Verdadero o falso",match:"Relacionar"};
+let CL=[],ACT={},over={};
+function applyContent(){const m=new Map(BASE.map(c=>[c.n,clone(c)]));Object.values(over).forEach(c=>m.set(c.n,clone(c)));CL=[...m.values()].filter(c=>c.a.length).sort((x,y)=>x.n-y.n);ACT={};CL.forEach(c=>c.a.forEach(a=>{a.cl=c.n;ACT[a.id]=a}))}
+const str=(v,m=3000)=>typeof v==="string"?v.slice(0,m):"";
+function clean(d){if(!d||typeof d!=="object")return null;const n=Math.floor(+d.n);if(!(n>=1&&n<=99))return null;
+  const a=(Array.isArray(d.a)?d.a:[]).slice(0,40).map(x=>{if(!x||!KINDS[x.k]||!/^[A-Za-z0-9_-]{1,40}$/.test(String(x.id)))return null;
+    const o={id:String(x.id),k:x.k,t:str(x.t,120)||"Actividad",i:str(x.i,400),ay:str(x.ay,2000)};
+    if(x.k==="read")o.p=(Array.isArray(x.p)?x.p:[]).slice(0,60).map(v=>str(v)).filter(Boolean);
+    else{o.x=(Array.isArray(x.x)?x.x:[]).slice(0,40).map(r=>Array.isArray(r)?[str(r[0],600),str(r[1],600),str(r[2],600)]:null).filter(Boolean);
+      if(x.k==="match")o.op=(Array.isArray(x.op)?x.op:[]).slice(0,12).map(v=>str(v,300)).filter(Boolean)}
+    return o}).filter(Boolean);
+  return {n,t:str(d.t,120)||("Clase "+n),o:str(d.o,500),a}}
+applyContent();
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const strip=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"");
+const norm=s=>String(s||"").toLowerCase().replace(/[¿?¡!.,;:«»"]/g," ").replace(/\s+/g," ").trim();
+function mark(a,i,v){
+  if(v==null||v==="")return "";
+  if(a.k==="open")return "open";
+  const exp=a.x[i][1];
+  if(a.k==="tf"||a.k==="match")return v===exp?"ok":"bad";
+  const n=norm(v),e=norm(exp);
+  if(n===e||n.endsWith(" "+e))return "ok";
+  const ns=strip(n),es=strip(e);
+  if(ns===es||ns.endsWith(" "+es))return "mid";
+  return "bad";}
+
+let S={cl:1,act:"c1t",role:"est",follow:true,selfRev:{}};
+let AUTH="loading",fbUser=null,isProf=false,loginMsg="",FB=null,auth=null,unsubs=[];
+let live={clase:1,act:null,rev:[]},liveReady=false;
+let me={a:{},name:""},meLoaded=false,uid=null,db=null,user=null,myRef=null;
+let all={};let dirty=false,writing=false,tmr=null,saveMsg="";
+let liveWriting=false,liveQueue=null;
+
+function setStat(on,t){$("#dot").className="dot"+(on?" on":"");$("#stat").textContent=t}
+function curAct(){if(S.role==="est"&&S.follow&&live.act&&ACT[live.act])return ACT[live.act];return ACT[S.act]||CL[0].a[0]}
+function revealed(a){return live.rev.includes(a.id)||!!S.selfRev[a.id]}
+
+function tiles(){let g="";for(let y=0;y<3;y++)for(let x=0;x<6;x++)g+=`<use href="#az" x="${x*40}" y="${y*40}"/>`;$("#tilegrid").innerHTML=g}
+
+function renderTabs(){
+  const shown=curAct().cl;
+  $("#tabs").innerHTML=CL.map(c=>`<button role="tab" data-cl="${c.n}" aria-selected="${c.n===shown}">Clase ${c.n}${live.act&&ACT[live.act]?.cl===c.n?'<span class="live" title="En vivo"></span>':""}</button>`).join("");
+  $("#r-est").setAttribute("aria-pressed",S.role==="est");$("#r-prof").setAttribute("aria-pressed",S.role==="prof");}
+
+function itemHTML(a,i,v,rv){
+  const it=a.x[i];const st=rv?mark(a,i,v):"";const cls=st==="ok"?"ok":st==="bad"?"bad":st==="mid"?"mid":"";
+  const id=`in-${a.id}-${i}`;let body="";
+  if(a.k==="fill"){const parts=it[0].split("___");
+    body=`<p class="q">${esc(parts[0])}<input class="ans" id="${id}" data-i="${i}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Respuesta ${i+1}" value="${esc(v||"")}">${esc(parts[1]||"")}</p>`;}
+  else if(a.k==="open")body=`<p class="q">${esc(it[0])}</p><textarea class="ans" id="${id}" data-i="${i}" rows="${a.x.length===1?4:1}" aria-label="Respuesta ${i+1}">${esc(v||"")}</textarea>`;
+  else if(a.k==="tf")body=`<p class="q">${esc(it[0])}</p><div class="tf" data-i="${i}"><button data-v="V" aria-pressed="${v==="V"}">Verdadero</button><button data-v="F" aria-pressed="${v==="F"}">Falso</button></div>`;
+  else if(a.k==="match")body=`<p class="q">${esc(it[0])}</p><select class="ans" id="${id}" data-i="${i}" aria-label="Respuesta ${i+1}"><option value="">—</option>${(a.op||[]).map(o=>{const l=o[0];return `<option value="${esc(l)}"${v===l?" selected":""}>${esc(o)}</option>`}).join("")}</select>`;
+  let sol="";
+  if(rv){const s=a.k==="tf"?(it[2]||(it[1]==="V"?"Verdadero.":"Falso.")):a.k==="match"?(a.op.find(o=>o[0]===it[1])||it[1]):it[1];
+    const lab=st==="ok"?"¡Correcto!":st==="mid"?"Casi: revisa los acentos.":st==="bad"?"Solución:":a.k==="open"?"Respuesta modelo:":"Solución:";
+    sol=`<div class="sol"><b>${lab}</b> ${st==="ok"&&a.k!=="tf"?"":esc(s)}</div>`;}
+  return `<li class="${cls}">${body}${sol}</li>`;}
+
+function actHTML(a,ans,rv,teacher){
+  let h=`<h2>${esc(a.t)}</h2><p class="inst">${esc(a.i)}</p>`;
+  if(a.k==="read"){h+=`<div class="dlg">${(a.p||[]).map(p=>{const m=p.match(/^([^:]{1,24}):\s(.+)$/);return m?`<p><b>${esc(m[1])}:</b> ${esc(m[2])}</p>`:`<p>${esc(p)}</p>`}).join("")}</div>`;return h}
+  if(a.k==="match")h+=`<div class="opts">${(a.op||[]).map(o=>`<span>${esc(o)}</span>`).join("")}</div>`;
+  h+=`<ol class="items" data-act="${a.id}">${a.x.map((_,i)=>itemHTML(a,i,ans?.[i],rv)).join("")}</ol>`;
+  if(HELP[a.id]&&!a.ay)h+=`<details class="help"><summary>Ayuda</summary><div class="scroll">${HELP[a.id]}</div></details>`;
+  else if(a.ay)h+=`<details class="help"><summary>Ayuda</summary><div class="ayuda">${esc(a.ay)}</div></details>`;
+  return h;}
+
+function chipsHTML(c,cur){return `<div class="chips" role="list">${c.a.map(a=>`<button role="listitem" data-act="${a.id}" aria-current="${a.id===cur.id}">${esc(a.k==="read"?"Texto":a.t)}${live.act===a.id?' <span class="lv">· en vivo</span>':""}</button>`).join("")}</div>`}
+
+function loginHTML(){
+  if(!FIREBASE_CONFIG)return `<section class="card login"><h2>Falta la configuración</h2><p>La aplicación todavía no está conectada a su base de datos (Firebase).</p></section>`;
+  if(AUTH==="loading")return `<section class="card login"><p>Cargando…</p></section>`;
+  if(AUTH==="verify")return `<section class="card login"><h2>Verifica tu correo</h2><p>Te hemos enviado un correo a <b>${esc(fbUser?.email)}</b>. Haz clic en el enlace del correo y después pulsa el botón.</p><button class="btn" id="l-ver">Ya he verificado mi correo</button><button class="btn g" id="l-resend">Enviar el correo otra vez</button><button class="btn g" id="l-out">Salir</button><p class="saved" id="l-msg">${esc(loginMsg)}</p></section>`;
+  if(AUTH==="denied")return `<section class="card login"><h2>Acceso no autorizado</h2><p>La cuenta <b>${esc(fbUser?.email)}</b> no está en la lista de la clase. Pide a la organizadora que añada tu dirección.</p><button class="btn g" id="l-out">Salir</button></section>`;
+  return `<section class="card login"><h2>Entrar en la clase</h2><p>Conéctate con tu cuenta.</p>
+  <button class="btn" id="l-google">Entrar con Google</button><p class="or">o con tu correo</p>
+  <label for="l-email"><b>Correo electrónico</b></label><input id="l-email" type="email" autocomplete="email">
+  <label for="l-pass"><b>Contraseña</b> (6 caracteres mínimo)</label><input id="l-pass" type="password" autocomplete="current-password">
+  <div class="acts"><button class="btn y" id="l-in">Entrar</button><button class="btn g" id="l-up">Crear una cuenta</button><button class="btn g" id="l-reset">He olvidado la contraseña</button></div>
+  <p class="saved" id="l-msg">${esc(loginMsg)}</p></section>`}
+function render(){
+  if(AUTH!=="in"){$("#tabs").innerHTML="";$("#main").innerHTML=loginHTML();$("#rolebox").hidden=true;return}
+  $("#rolebox").hidden=!isProf;
+  renderTabs();
+  const a=curAct(),c=CL.find(x=>x.n===a.cl)||CL[0];
+  let h=`<p class="obj"><b>Clase ${c.n}: ${esc(c.t)}.</b> ${esc(c.o)}</p>`;
+  if(S.role==="prof"){
+    h+=chipsHTML(c,a)+`<div class="ctl edt">${db?`<button class="btn g" id="ed-act">Editar esta actividad</button><button class="btn g" id="ed-cl">Editar la clase ${c.n}</button><button class="btn g" id="ed-new">Nueva clase</button>`:`<span class="saved">Sin conexión.</span>`}</div>`;
+    h+=`<div class="grid${S.edit?"":" t"}"><section class="card" id="card">${S.edit?editHTML():actHTML(a,null,true,true)}</section><section class="panel" id="panel"></section></div>`;
+    $("#main").innerHTML=h;if(!S.edit)document.querySelectorAll("#card .ans,#card .tf button").forEach(e=>{e.disabled=true});renderPanel();return}
+  if(db&&meLoaded)h+=`<div class="name"><label for="nm">Tu nombre:</label><input class="ans" id="nm" maxlength="30" value="${esc(me.name)}" placeholder="Ej.: Maha"><span class="saved" id="sv">${esc(saveMsg)}</span></div>`;
+  if(live.act&&ACT[live.act]){h+=S.follow?`<div class="banner live">En vivo: la profesora muestra esta actividad.<button id="unfollow">Navegar libremente</button></div>`:`<div class="banner info">Estás navegando libremente.<button id="follow">Volver a la clase en vivo</button></div>`}
+  h+=chipsHTML(c,a);
+  const rv=revealed(a);
+  h+=`<section class="card" id="card">${actHTML(a,me.a[a.id],rv,false)}`;
+  if(a.k!=="read"){const isLive=live.act===a.id;
+    h+=`<div class="acts">${!rv&&!(isLive&&db)?`<button class="btn y" id="selfrev">Ver soluciones</button>`:""}${rv?`<span class="saved">${live.rev.includes(a.id)?"La profesora ha mostrado las soluciones.":"Soluciones visibles."} ${score(a,me.a[a.id])}</span>`:`<span class="saved">${isLive&&db?"Tus respuestas se envían solas. La profesora mostrará las soluciones.":""}</span>`}</div>`}
+  h+=`</section>`;
+  $("#main").innerHTML=h;
+  const dis=db&&!meLoaded;document.querySelectorAll("#card .ans,#card .tf button").forEach(e=>{e.disabled=dis});
+}
+function score(a,ans){if(a.k==="open")return "";let ok=0;a.x.forEach((_,i)=>{if(mark(a,i,ans?.[i])==="ok")ok++});return `Resultado: ${ok} / ${a.x.length}.`}
+
+function editHTML(){const E=S.edit,d=E.d;
+  if(E.type==="clase"){const isBase=BASE.some(b=>b.n===d.n);
+    return `<h2>Editar la clase ${d.n}</h2><div class="ed">
+    <label for="e-ct">Título</label><input id="e-ct" maxlength="120" value="${esc(d.t)}">
+    <label for="e-co">Objetivo</label><textarea id="e-co" rows="3" maxlength="500">${esc(d.o)}</textarea>
+    <p class="saved">Actividades: ${d.a.map(x=>esc(x.t)).join(" · ")}</p>
+    <label for="e-nk">Añadir una actividad</label><div class="ctl"><select id="e-nk">${Object.entries(KINDS).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select><button class="btn g" id="e-add-act">Añadir</button></div>
+    </div><div class="acts"><button class="btn" id="e-save">Guardar</button><button class="btn g" id="e-cancel">Cancelar</button>${isBase?(over[d.n]?`<button class="btn g" id="e-reset">Volver a la versión original</button>`:""):`<button class="btn g" id="e-delcl">Eliminar la clase</button>`}</div><p class="saved" id="e-msg">${esc(E.msg||"")}</p>`}
+  const a=d,k=a.k;let h=`<h2>Editar: ${esc(a.t)}</h2><p class="saved">Tipo: ${KINDS[k]}</p><div class="ed">
+  <label for="e-t">Título</label><input id="e-t" maxlength="120" value="${esc(a.t)}">
+  <label for="e-i">Consigna</label><input id="e-i" maxlength="400" value="${esc(a.i)}">`;
+  if(k==="read")h+=`<label for="e-p">Texto (un párrafo por línea; para un diálogo, «Nombre: frase»)</label><textarea id="e-p" rows="12">${esc((a.p||[]).join("\n"))}</textarea>`;
+  else{if(k==="match")h+=`<label for="e-op">Respuestas para relacionar (una por línea, empezando por la letra: «a. …»)</label><textarea id="e-op" rows="6">${esc((a.op||[]).join("\n"))}</textarea>`;
+    h+=`<p class="lbl">Preguntas${k==="fill"?" (escribe ___ donde va el hueco)":""}</p><ol class="eitems">${a.x.map((r,i)=>`<li><textarea id="e-q-${i}" rows="2" aria-label="Pregunta ${i+1}">${esc(r[0])}</textarea>
+      ${k==="tf"?`<select id="e-a-${i}" aria-label="Respuesta ${i+1}"><option value="V"${r[1]==="V"?" selected":""}>Verdadero</option><option value="F"${r[1]==="F"?" selected":""}>Falso</option></select><input id="e-s-${i}" placeholder="Corrección (opcional)" value="${esc(r[2]||"")}">`
+      :`<input id="e-a-${i}" placeholder="${k==="match"?"Letra correcta (a, b…)":k==="open"?"Respuesta modelo":"Respuesta correcta"}" value="${esc(r[1])}">`}
+      <button class="btn g" data-del="${i}">Quitar</button></li>`).join("")}</ol><button class="btn g" id="e-addq">Añadir una pregunta</button>
+    <label for="e-ay">Ayuda (opcional: vocabulario, conjugaciones…)</label><textarea id="e-ay" rows="3">${esc(a.ay||"")}</textarea>`}
+  h+=`</div><p class="saved">Si cambias el orden o quitas preguntas, las respuestas ya enviadas pueden no corresponder.</p><div class="acts"><button class="btn" id="e-save">Guardar</button><button class="btn g" id="e-cancel">Cancelar</button><button class="btn g" id="e-delact">Eliminar la actividad</button></div><p class="saved" id="e-msg">${esc(E.msg||"")}</p>`;
+  return h}
+function readForm(){const E=S.edit,d=E.d,v=id=>document.getElementById(id)?.value??"";
+  if(E.type==="clase"){d.t=v("e-ct");d.o=v("e-co");return}
+  d.t=v("e-t");d.i=v("e-i");
+  if(d.k==="read"){d.p=v("e-p").split("\n").map(x=>x.trim()).filter(Boolean);return}
+  if(d.k==="match")d.op=v("e-op").split("\n").map(x=>x.trim()).filter(Boolean);
+  d.x=d.x.map((r,i)=>d.k==="tf"?[v("e-q-"+i),v("e-a-"+i),v("e-s-"+i)]:[v("e-q-"+i),d.k==="match"?v("e-a-"+i).trim().toLowerCase().slice(0,1):v("e-a-"+i).trim()]);
+  d.ay=v("e-ay")}
+function claseOf(n){const c=CL.find(x=>x.n===n);return clone({n:c.n,t:c.t,o:c.o,a:c.a.map(x=>{const y={...x};delete y.cl;return y})})}
+let saving=false;
+async function saveClase(c){if(!db||saving)return false;const cc=clean(c);if(!cc||!cc.a.length)return false;saving=true;
+  try{await db.doc("cursos/c"+cc.n).set(cc);over[cc.n]=cc;applyContent();saving=false;return true}
+  catch(e){saving=false;S.edit&&(S.edit.msg="No se pudo guardar"+(e?.code==="permission-denied"?": solo la profesora puede editar.":". Inténtalo otra vez."));render();return false}}
+async function onEdit(id,t){const E=S.edit;
+  if(id==="ed-act"){const a=curAct();S.edit={type:"act",cl:a.cl,d:clone({...a,cl:undefined})};render();return}
+  if(id==="ed-cl"){const n=curAct().cl;S.edit={type:"clase",cl:n,d:claseOf(n)};render();return}
+  if(id==="ed-new"){const n=Math.max(...CL.map(c=>c.n))+1;const a={id:"c"+n+"a"+Date.now().toString(36),k:"open",t:"Comprensión",i:"Responde a las preguntas.",x:[["",""]]};
+    S.edit={type:"clase",cl:n,isNew:true,d:{n,t:"Nueva clase",o:"",a:[a]}};render();return}
+  if(!E)return;
+  if(id==="e-cancel"){S.edit=null;render();return}
+  readForm();
+  if(id==="e-addq"){E.d.x.push(E.d.k==="tf"?["","V",""]:["",""]);render();return}
+  if(t?.dataset.del!=null){if(E.d.x.length>1)E.d.x.splice(+t.dataset.del,1);render();return}
+  if(id==="e-add-act"){const k=document.getElementById("e-nk").value;const a={id:"c"+E.d.n+"a"+Date.now().toString(36),k,t:KINDS[k],i:"",ay:""};
+    if(k==="read")a.p=["Escribe aquí el texto."];else{a.x=[k==="tf"?["","V",""]:["",""]];if(k==="match")a.op=["a. ","b. "]}
+    E.d.a.push(a);E.msg="Actividad añadida. Guarda y después edítala.";render();return}
+  if(id==="e-save"){let c;if(E.type==="clase")c=E.d;else{c=claseOf(E.cl);const i=c.a.findIndex(x=>x.id===E.d.id);const d={...E.d};delete d.cl;c.a[i]=d}
+    if(await saveClase(c)){const keep=E.type==="act"?E.d.id:(E.isNew?c.a[0].id:S.act);S.edit=null;S.act=ACT[keep]?keep:S.act;render()}return}
+  if(id==="e-delact"){const c=claseOf(E.cl);if(c.a.length<2){E.msg="Una clase necesita por lo menos una actividad.";render();return}
+    c.a=c.a.filter(x=>x.id!==E.d.id);if(await saveClase(c)){S.edit=null;S.act=c.a[0].id;render()}return}
+  if(id==="e-reset"||id==="e-delcl"){if(!E.confirm){E.confirm=id;E.msg=id==="e-reset"?"Pulsa otra vez para volver a la versión original (se pierden tus cambios en esta clase).":"Pulsa otra vez para eliminar la clase.";render();return}
+    try{await db.doc("cursos/c"+E.d.n).delete();delete over[E.d.n];applyContent();S.edit=null;S.act=(CL.find(c=>c.n===E.d.n)||CL[0]).a[0].id;render()}catch(e){E.msg="No se pudo.";render()}}}
+function nameOf(id,d){return (d.name&&String(d.name).trim())||"Estudiante"}
+function renderPanel(){
+  const p=$("#panel");if(!p)return;const a=curAct();const isLive=live.act===a.id;const isRev=live.rev.includes(a.id);
+  let h=`<h3>Respuestas en directo</h3>`;
+  if(!db){p.innerHTML=h+`<p class="empty">Sin conexión con la base de datos.</p>`;return}
+  h+=`<div class="ctl"><button class="btn" id="golive"${isLive?" disabled":""}>${isLive?"Mostrando a la clase":"Mostrar a la clase"}</button>${a.k!=="read"?`<button class="btn y" id="rev">${isRev?"Ocultar soluciones":"Mostrar soluciones"}</button>`:""}<button class="btn g" id="prev">← Anterior</button><button class="btn g" id="next">Siguiente →</button>${live.act?`<button class="btn g" id="stop">Terminar el directo</button>`:""}</div>`;
+  if(a.k==="read"){p.innerHTML=h+`<p class="empty">Actividad de lectura: no hay respuestas. Pulsa «Mostrar a la clase» para que todos vean el texto.</p>`;bindPanel();return}
+  const ids=Object.keys(all).filter(id=>all[id]?.a?.[a.id]&&Object.values(all[id].a[a.id]).some(v=>v)).sort((x,y)=>nameOf(x,all[x]).localeCompare(nameOf(y,all[y])));
+  if(!ids.length){p.innerHTML=h+`<div class="scroll"><p class="empty">Todavía no hay respuestas para esta actividad.${isLive?" Las respuestas aparecen aquí en cuanto los estudiantes escriben.":""}</p></div>`;bindPanel();return}
+  const n=a.x.length;let tot=Array(n).fill(0);
+  let rows=ids.map(id=>{const d=all[id],ans=d.a[a.id]||{};let ok=0;
+    const cells=a.x.map((_,i)=>{const v=ans[i]||"";const m=mark(a,i,v);if(m==="ok"){ok++;tot[i]++}
+      const cls=m==="open"||m===""?"":m;return `<td class="c ${cls}">${esc(a.k==="tf"?(v==="V"?"V":v==="F"?"F":""):v)}</td>`}).join("");
+    return `<tr><td class="nm">${esc(nameOf(id,d))}${a.k!=="open"?` <span class="saved">${ok}/${n}</span>`:""}</td>${cells}</tr>`}).join("");
+  const head=`<tr><th>Estudiante</th>${a.x.map((_,i)=>`<th>${i+1}</th>`).join("")}</tr>`;
+  const foot=a.k==="open"?"":`<tr class="tot"><td>Correctas</td>${tot.map(t=>`<td>${t}/${ids.length}</td>`).join("")}</tr>`;
+  h+=`<div class="scroll"><table>${head}${rows}${foot}</table></div>`;
+  h+=a.k==="open"?`<p class="legend">Preguntas abiertas: lee las respuestas y corrígelas en voz alta.</p>`:`<p class="legend"><span><i class="sw" style="background:var(--ok)"></i>correcta</span><span><i class="sw" style="background:var(--mid)"></i>casi (acentos)</span><span><i class="sw" style="background:var(--bad)"></i>a revisar</span></p>`;
+  p.innerHTML=h;bindPanel();}
+
+function bindPanel(){
+  const a=curAct();const list=CL.flatMap(c=>c.a);const k=list.findIndex(x=>x.id===a.id);
+  const go=id=>{S.act=id;render();if(live.act)setLive({act:id,clase:ACT[id].cl})};
+  $("#golive")?.addEventListener("click",()=>setLive({act:a.id,clase:a.cl}));
+  $("#rev")?.addEventListener("click",()=>{const r=live.rev.includes(a.id)?live.rev.filter(x=>x!==a.id):[...live.rev,a.id];setLive({rev:r})});
+  $("#prev")?.addEventListener("click",()=>{if(k>0)go(list[k-1].id)});
+  $("#next")?.addEventListener("click",()=>{if(k<list.length-1)go(list[k+1].id)});
+  $("#stop")?.addEventListener("click",()=>setLive({act:null}));}
+
+async function setLive(patch){
+  if(!db)return;live={...live,...patch};render();
+  liveQueue={clase:live.clase,act:live.act,rev:live.rev.slice(-60),at:Date.now()};
+  if(liveWriting)return;liveWriting=true;
+  while(liveQueue){const d=liveQueue;liveQueue=null;try{await db.doc("live/state").set(d)}catch(e){setStat(false,"No se pudo guardar el directo.");break}}
+  liveWriting=false;}
+
+function setAns(actId,i,v){me.a={...me.a,[actId]:{...(me.a[actId]||{}),[i]:v}};queueSave()}
+function queueSave(){if(!db||!meLoaded||!myRef)return;dirty=true;clearTimeout(tmr);tmr=setTimeout(flush,600)}
+async function flush(){
+  if(writing||!dirty)return;writing=true;dirty=false;showSave("Guardando…");
+  try{await myRef.set({name:me.name.slice(0,30),a:me.a,at:Date.now()});showSave("Guardado ✓")}
+  catch(e){showSave(e?.code==="permission-denied"?"No puedes enviar respuestas con esta cuenta.":"No se pudo guardar. Reintentando…");if(e?.code!=="permission-denied")dirty=true}
+  writing=false;if(dirty)tmr=setTimeout(flush,1500);}
+function showSave(t){saveMsg=t;const s=$("#sv");if(s)s.textContent=t}
+
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.closest(".edt")||t.closest("#card")&&S.edit){onEdit(t.id,t);return}
+  if(t.dataset.cl){S.edit=null;const c=CL.find(x=>x.n===+t.dataset.cl);S.act=c.a[0].id;if(S.role==="est")S.follow=false;render();return}
+  if(t.dataset.act&&t.closest(".chips")){S.edit=null;S.act=t.dataset.act;if(S.role==="est"&&live.act!==S.act)S.follow=false;if(S.role==="prof"&&live.act)setLive({act:S.act,clase:ACT[S.act].cl});else render();return}
+  if(t.id.startsWith("l-")){onLogin(t.id);return}
+  if(t.id==="r-prof"&&!isProf)return;
+  if(t.id==="r-est"||t.id==="r-prof"){S.role=t.id==="r-est"?"est":"prof";try{localStorage.setItem("clase-role",S.role)}catch(x){}render();return}
+  if(t.id==="unfollow"){S.follow=false;S.act=curAct().id;render();return}
+  if(t.id==="follow"){S.follow=true;render();return}
+  if(t.id==="selfrev"){S.selfRev[curAct().id]=true;render();return}
+  if(t.dataset.v&&t.parentElement.classList.contains("tf")){const a=curAct();setAns(a.id,+t.parentElement.dataset.i,t.dataset.v);t.parentElement.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b===t))}
+});
+document.addEventListener("input",e=>{
+  const t=e.target;if(t.id==="nm"){me.name=t.value;queueSave();return}
+  if(t.classList.contains("ans")&&t.dataset.i!=null&&S.role==="est"){setAns(curAct().id,+t.dataset.i,t.value.slice(0,400))}
+});
+
+const V="11.0.2",G=`https://www.gstatic.com/firebasejs/${V}/`;
+function lmsg(t){loginMsg=t;const m=$("#l-msg");if(m)m.textContent=t}
+const ERR={"auth/invalid-credential":"Correo o contraseña incorrectos.","auth/wrong-password":"Contraseña incorrecta.","auth/user-not-found":"No existe ninguna cuenta con este correo.","auth/email-already-in-use":"Ya existe una cuenta con este correo: pulsa «Entrar».","auth/weak-password":"La contraseña necesita 6 caracteres como mínimo.","auth/invalid-email":"El correo no es válido.","auth/popup-closed-by-user":"Ventana cerrada antes de terminar.","auth/unauthorized-domain":"Este sitio no está autorizado en Firebase (Authentication › Settings › Authorized domains).","auth/too-many-requests":"Demasiados intentos. Espera unos minutos."};
+async function onLogin(id){const A=FB.auth;const em=$("#l-email")?.value.trim(),pw=$("#l-pass")?.value||"";
+  try{
+    if(id==="l-google"){await A.signInWithPopup(auth,new A.GoogleAuthProvider());return}
+    if(id==="l-in"){if(!em||!pw)return lmsg("Escribe tu correo y tu contraseña.");await A.signInWithEmailAndPassword(auth,em,pw);return}
+    if(id==="l-up"){if(!em||!pw)return lmsg("Escribe tu correo y una contraseña.");const c=await A.createUserWithEmailAndPassword(auth,em,pw);await A.sendEmailVerification(c.user);return}
+    if(id==="l-reset"){if(!em)return lmsg("Escribe primero tu correo.");await A.sendPasswordResetEmail(auth,em);return lmsg("Te hemos enviado un correo para cambiar la contraseña.")}
+    if(id==="l-resend"){await A.sendEmailVerification(auth.currentUser);return lmsg("Correo enviado.")}
+    if(id==="l-ver"){await auth.currentUser.reload();await auth.currentUser.getIdToken(true);if(auth.currentUser.emailVerified)enter(auth.currentUser);else lmsg("Todavía no está verificado. Revisa también la carpeta de spam.");return}
+    if(id==="l-out"){await A.signOut(auth)}
+  }catch(e){lmsg(ERR[e?.code]||("Error: "+(e?.code||e?.message||"desconocido")))}}
+function mkdb(F,fs){const w=s=>({id:s.id,exists:s.exists(),data:()=>s.data(),metadata:s.metadata});
+  return {doc:p=>{const r=F.doc(fs,p);return{set:d=>F.setDoc(r,d),delete:()=>F.deleteDoc(r),onSnapshot:(n,e)=>F.onSnapshot(r,s=>n(w(s)),e)}},
+    collection:p=>({onSnapshot:(n,e)=>F.onSnapshot(F.collection(fs,p),q=>n({docs:q.docs.map(w)}),e)})}}
+async function enter(u){
+  fbUser=u;const F=FB.fs;
+  try{await F.getDoc(F.doc(FB.store,"live/state"))}catch(e){AUTH="denied";render();return}
+  try{await F.getDoc(F.doc(FB.store,"teacher/check"));isProf=true}catch(e){isProf=false}
+  if(isProf){try{const r=localStorage.getItem("clase-role");S.role=r||"prof"}catch(e){S.role="prof"}}else S.role="est";
+  db=mkdb(F,FB.store);uid=u.uid;AUTH="in";
+  $("#who").innerHTML=`<span></span><button id="l-out">Salir</button>`;$("#who span").textContent=u.email||"";
+  render();live2();}
+function live2(){
+  const tm=setTimeout(()=>{if(!liveReady)setStat(false,"Conexión lenta…")},10000);
+  myRef=db.doc("answers/"+uid);
+  unsubs.push(myRef.onSnapshot(s=>{if(s.metadata.fromCache&&!s.exists)return;if(!meLoaded){const d=s.exists?s.data():{};me={a:JSON.parse(JSON.stringify(d.a||{})),name:String(d.name||"")};
+      if(!me.name&&fbUser?.displayName)me.name=fbUser.displayName.split(" ")[0];
+      if(!s.metadata.fromCache){meLoaded=true;render()}}},
+    ()=>{meLoaded=false;setStat(false,"No se pueden cargar tus respuestas.")}));
+  unsubs.push(db.doc("live/state").onSnapshot(s=>{const d=s.exists?s.data():{};const pa=curAct().id,pr=revealed(curAct());
+      live={clase:d.clase||1,act:typeof d.act==="string"?d.act:null,rev:Array.isArray(d.rev)?d.rev.filter(x=>typeof x==="string"):[]};
+      if(!s.metadata.fromCache){liveReady=true;clearTimeout(tm);setStat(true,live.act?"Conectado · clase en vivo":"Conectado · esperando a la profesora")}
+      if(S.role==="prof"&&S.edit){renderTabs();return}
+      if(S.role==="est"&&S.follow&&live.act&&document.activeElement?.closest?.("#card")&&curAct().id===pa&&revealed(curAct())===pr){renderTabs();return}
+      render()},
+    ()=>setStat(false,"Conexión perdida. Recarga la página.")));
+  unsubs.push(db.collection("cursos").onSnapshot(q=>{const o={};q.docs.forEach(d=>{const c=d.exists&&clean(d.data());if(c&&c.a.length)o[c.n]=c});over=o;applyContent();if(!S.edit)render()},()=>{}));
+  if(isProf)unsubs.push(db.collection("answers").onSnapshot(q=>{const o={};q.docs.forEach(d=>{if(d.exists)o[d.id]=d.data()});all=o;if(S.role==="prof")renderPanel()},()=>{}));
+}
+async function start(){
+  tiles();
+  if(!FIREBASE_CONFIG){AUTH="out";setStat(false,"Sin configurar");render();return}
+  render();
+  try{const [app,A,F]=await Promise.all([import(G+"firebase-app.js"),import(G+"firebase-auth.js"),import(G+"firebase-firestore.js")]);
+    const fa=app.initializeApp(FIREBASE_CONFIG);auth=A.getAuth(fa);A.useDeviceLanguage(auth);FB={auth:A,fs:F,store:F.getFirestore(fa)};
+    A.onAuthStateChanged(auth,u=>{unsubs.forEach(f=>f());unsubs=[];db=null;meLoaded=false;liveReady=false;all={};me={a:{},name:""};isProf=false;$("#who").innerHTML="";
+      if(!u){AUTH="out";setStat(false,"Sin conectar");render();return}
+      fbUser=u;
+      if(!u.emailVerified){AUTH="verify";setStat(false,"Correo sin verificar");render();return}
+      setStat(false,"Conectando…");enter(u)});
+  }catch(e){setStat(false,"No se pudo cargar Firebase. Comprueba tu conexión.");AUTH="out";render()}
+}
+start();
+}
+</script>
+</body>
+</html>
